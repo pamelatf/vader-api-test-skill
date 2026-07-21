@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist VADER – {{API_TITLE}}</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f1117;
+    --surface: #181c27;
+    --surface2: #1e2336;
+    --border: #2a3050;
+    --accent: #5b8dee;
+    --accent2: #7c5be8;
+    --green: #3ecf8e;
+    --yellow: #f5a623;
+    --red: #e85b5b;
+    --text: #e2e8f0;
+    --text-muted: #6b7fa3;
+    --text-dim: #8899bb;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+    --radius: 8px;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+  }
+
+  header {
+    max-width: 900px;
+    margin: 0 auto 32px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  h1 span {
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .progress-block {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .progress-count {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--green);
+    line-height: 1;
+  }
+
+  .progress-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  .progress-bar-wrap {
+    margin-top: 16px;
+    background: var(--surface2);
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    border-radius: 4px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .btn:hover { background: var(--border); color: var(--text); }
+  .btn.danger { border-color: #3a1e1e; color: var(--red); }
+  .btn.danger:hover { background: #2a1010; }
+
+  .filter-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-left: auto;
+  }
+
+  .filter-btn {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: var(--sans);
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .main { max-width: 900px; margin: 0 auto; }
+
+  .endpoint-section {
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .endpoint-section:hover { border-color: #3a4570; }
+
+  .endpoint-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--surface);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .endpoint-header:hover { background: var(--surface2); }
+
+  .ep-path {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    flex: 1;
+  }
+
+  .ep-count {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .ep-progress {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--green);
+    white-space: nowrap;
+  }
+
+  .ep-chevron {
+    color: var(--text-muted);
+    font-size: 12px;
+    transition: transform 0.2s;
+  }
+  .endpoint-section.open .ep-chevron { transform: rotate(90deg); }
+
+  .ep-body {
+    display: none;
+    border-top: 1px solid var(--border);
+  }
+  .endpoint-section.open .ep-body { display: block; }
+
+  .case-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+  .case-item:last-child { border-bottom: none; }
+  .case-item:hover { background: var(--surface2); }
+  .case-item.done { background: #0d1a14; }
+  .case-item.done:hover { background: #0f1f18; }
+  .case-item.hidden { display: none; }
+
+  .case-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+  .case-item.done .case-check {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .case-check-tick {
+    display: none;
+    color: #0d1a14;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .case-item.done .case-check-tick { display: block; }
+
+  .case-content { flex: 1; min-width: 0; }
+
+  .case-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+  }
+
+  .case-id {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .method-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .method-GET    { background: #0d2e1a; color: #3ecf8e; border: 1px solid #1a4a2e; }
+  .method-POST   { background: #1a2a0d; color: #9ecf3e; border: 1px solid #2e4a1a; }
+  .method-PUT    { background: #2a1a0d; color: #cfac3e; border: 1px solid #4a2e1a; }
+  .method-DELETE { background: #2a0d0d; color: #cf5b5b; border: 1px solid #4a1a1a; }
+  .method-PATCH  { background: #1a0d2a; color: #a05bcf; border: 1px solid #2e1a4a; }
+  .method-OTHER  { background: #1a1a2a; color: #7b8ec4; border: 1px solid #2a2a4a; }
+
+  .vader-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .vader-V { background: #0d1e35; color: #5b8dee; border: 1px solid #1a3555; }
+  .vader-A { background: #2a1a0a; color: #e8a85b; border: 1px solid #4a2a10; }
+  .vader-D { background: #0a1a2a; color: #5bc8e8; border: 1px solid #103a4a; }
+  .vader-E { background: #2a0a0a; color: #e85b5b; border: 1px solid #4a1010; }
+  .vader-R { background: #0a2a0a; color: #5be888; border: 1px solid #104a20; }
+
+  .case-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .case-item.done .case-title { color: var(--text-muted); text-decoration: line-through; }
+
+  .case-details {
+    display: none;
+    margin-top: 10px;
+    padding: 12px;
+    background: var(--bg);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .case-item.expanded .case-details { display: block; }
+
+  .detail-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 6px 12px;
+    margin-bottom: 8px;
+    align-items: start;
+  }
+  .detail-row:last-child { margin-bottom: 0; }
+
+  .detail-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding-top: 1px;
+  }
+
+  .detail-value {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  .detail-value code {
+    font-family: var(--mono);
+    font-size: 11px;
+    background: var(--surface2);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--accent);
+    display: inline-block;
+  }
+
+  .result-input {
+    width: 100%;
+    min-height: 44px;
+    resize: vertical;
+    font-family: var(--sans);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 9px;
+    transition: border-color 0.15s;
+  }
+  .result-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .result-input::placeholder { color: var(--text-muted); }
+
+  .result-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent2);
+    flex-shrink: 0;
+    display: none;
+  }
+  .case-item.has-result .result-dot { display: inline-block; }
+
+  .expand-hint {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    opacity: 0.6;
+  }
+
+  .cat-stats {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .cat-stat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .cat-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  .saved-notice {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--green);
+    color: #0d1a14;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 6px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    font-family: var(--sans);
+  }
+  .saved-notice.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <div class="logo">Heurística VADER</div>
+      <h1>{{API_TITLE}} <span>/ Checklist de Testes</span></h1>
+    </div>
+    <div class="progress-block">
+      <div class="progress-count" id="prog-count">0/{{TOTAL}}</div>
+      <div class="progress-label">testes concluídos</div>
+    </div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="prog-bar"></div>
+  </div>
+  <div class="cat-stats" id="cat-stats"></div>
+  <div class="controls">
+    <button class="btn" onclick="expandAll()">Expandir tudo</button>
+    <button class="btn" onclick="collapseAll()">Recolher tudo</button>
+    <button class="btn danger" onclick="confirmReset()">Zerar progresso</button>
+    <div class="filter-group">
+      <button class="filter-btn active" onclick="setFilter('all', this)">Todos</button>
+      <button class="filter-btn" onclick="setFilter('pending', this)">Pendentes</button>
+      <button class="filter-btn" onclick="setFilter('done', this)">Feitos</button>
+    </div>
+  </div>
+</header>
+
+<main class="main" id="main"></main>
+
+<div class="saved-notice" id="saved-notice">✓ Salvo</div>
+
+<script>
+const DATA = {{DATA_JSON}};
+
+const TOTAL = {{TOTAL}};
+const STORAGE_KEY = 'vader_{{API_SLUG}}_done';
+const RESULTS_KEY = 'vader_{{API_SLUG}}_results';
+const CAT_COLORS = { 'V': '#5b8dee', 'A': '#e8a85b', 'D': '#5bc8e8', 'E': '#e85b5b', 'R': '#5be888' };
+const CAT_LABELS = { 'V': 'V – Verbo', 'A': 'A – Auth', 'D': 'D – Dados', 'E': 'E – Erros', 'R': 'R – Respostas' };
+
+let done = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+let results = JSON.parse(localStorage.getItem(RESULTS_KEY) || '{}');
+let currentFilter = 'all';
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...done]));
+  const n = document.getElementById('saved-notice');
+  n.classList.add('show');
+  clearTimeout(n._t);
+  n._t = setTimeout(() => n.classList.remove('show'), 1500);
+}
+
+function saveResult(id, textarea) {
+  const value = textarea.value;
+  if (value && value.trim()) results[id] = value;
+  else delete results[id];
+  localStorage.setItem(RESULTS_KEY, JSON.stringify(results));
+  textarea.closest('.case-item').classList.toggle('has-result', !!(value && value.trim()));
+  const n = document.getElementById('saved-notice');
+  n.classList.add('show');
+  clearTimeout(n._t);
+  n._t = setTimeout(() => n.classList.remove('show'), 1500);
+}
+
+function methodClass(m) {
+  const map = { GET:'GET', POST:'POST', PUT:'PUT', DELETE:'DELETE', PATCH:'PATCH' };
+  return 'method-' + (map[m] || 'OTHER');
+}
+
+function vaderLetter(cat) { return cat.charAt(0); }
+
+function updateProgress() {
+  const count = done.size;
+  const pct = (count / TOTAL * 100).toFixed(1);
+  document.getElementById('prog-count').textContent = count + '/' + TOTAL;
+  document.getElementById('prog-bar').style.width = pct + '%';
+
+  // per-cat stats
+  const catDone = {V:0,A:0,D:0,E:0,R:0};
+  const catTotal = {V:0,A:0,D:0,E:0,R:0};
+  Object.values(DATA).flat().forEach(c => {
+    const l = vaderLetter(c.cat);
+    catTotal[l]++;
+    if (done.has(c.id)) catDone[l]++;
+  });
+  document.getElementById('cat-stats').innerHTML = Object.keys(CAT_LABELS).map(l =>
+    `<div class="cat-stat"><div class="cat-dot" style="background:${CAT_COLORS[l]}"></div><span style="color:${CAT_COLORS[l]}">${CAT_LABELS[l]}</span><span style="color:#6b7fa3">&nbsp;${catDone[l]}/${catTotal[l]}</span></div>`
+  ).join('');
+
+  // update endpoint progress labels
+  Object.keys(DATA).forEach(ep => {
+    const epId = 'ep-' + ep.replace(/[^a-zA-Z0-9]/g,'_');
+    const cases = DATA[ep];
+    const epDone = cases.filter(c => done.has(c.id)).length;
+    const el = document.getElementById('prog-' + epId);
+    if (el) el.textContent = epDone === cases.length ? '✓ Completo' : epDone + '/' + cases.length;
+  });
+
+  applyFilter(currentFilter);
+}
+
+function toggleCase(id, el) {
+  if (done.has(id)) done.delete(id);
+  else done.add(id);
+  el.classList.toggle('done', done.has(id));
+  save();
+  updateProgress();
+}
+
+function toggleDetails(el, e) {
+  if (e.target.closest('.case-check') || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  el.classList.toggle('expanded');
+}
+
+function toggleEndpoint(ep) {
+  ep.classList.toggle('open');
+}
+
+function expandAll() { document.querySelectorAll('.endpoint-section').forEach(e => e.classList.add('open')); }
+function collapseAll() { document.querySelectorAll('.endpoint-section').forEach(e => e.classList.remove('open')); }
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilter(f);
+}
+
+function applyFilter(f) {
+  document.querySelectorAll('.case-item').forEach(el => {
+    const id = el.dataset.id;
+    const isDone = done.has(id);
+    if (f === 'all') el.classList.remove('hidden');
+    else if (f === 'done') el.classList.toggle('hidden', !isDone);
+    else el.classList.toggle('hidden', isDone);
+  });
+}
+
+function confirmReset() {
+  if (confirm('Zerar todo o progresso e os resultados registrados? Essa ação não pode ser desfeita.')) {
+    done.clear();
+    results = {};
+    localStorage.setItem(RESULTS_KEY, JSON.stringify(results));
+    save();
+    document.querySelectorAll('.case-item').forEach(el => {
+      el.classList.remove('done', 'has-result');
+      const ta = el.querySelector('.result-input');
+      if (ta) ta.value = '';
+    });
+    updateProgress();
+  }
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function render() {
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+
+  Object.keys(DATA).forEach(ep => {
+    const cases = DATA[ep];
+    const epId = 'ep-' + ep.replace(/[^a-zA-Z0-9]/g,'_');
+
+    const section = document.createElement('div');
+    section.className = 'endpoint-section';
+    section.innerHTML = `
+      <div class="endpoint-header" onclick="toggleEndpoint(this.parentElement)">
+        <span class="ep-path">${escapeHtml(ep)}</span>
+        <span class="ep-count">${cases.length} testes</span>
+        <span class="ep-progress" id="prog-${epId}">0/${cases.length}</span>
+        <span class="ep-chevron">▶</span>
+      </div>
+      <div class="ep-body" id="${epId}"></div>
+    `;
+
+    const body = section.querySelector('.ep-body');
+    cases.forEach(c => {
+      const letter = vaderLetter(c.cat);
+      const isDone = done.has(c.id);
+      const hasResult = !!(results[c.id] && results[c.id].trim());
+      const item = document.createElement('div');
+      item.className = 'case-item' + (isDone ? ' done' : '') + (hasResult ? ' has-result' : '');
+      item.dataset.id = c.id;
+      item.innerHTML = `
+        <div class="case-check" onclick="event.stopPropagation(); toggleCase('${c.id}', this.closest('.case-item'))">
+          <span class="case-check-tick">✓</span>
+        </div>
+        <div class="case-content">
+          <div class="case-top">
+            <span class="case-id">${c.id}</span>
+            <span class="method-badge ${methodClass(c.method)}">${c.method}</span>
+            <span class="vader-badge vader-${letter}" title="${escapeHtml(c.cat)}">${letter}</span>
+            <span class="result-dot" title="Resultado registrado"></span>
+            <span class="case-title">${escapeHtml(c.title)}</span>
+          </div>
+          <div class="case-details">
+            <div class="detail-row"><span class="detail-label">Descrição</span><span class="detail-value">${escapeHtml(c.desc)}</span></div>
+            <div class="detail-row"><span class="detail-label">Ação</span><span class="detail-value">${escapeHtml(c.action)}</span></div>
+            <div class="detail-row"><span class="detail-label">Dados</span><span class="detail-value"><code>${escapeHtml(c.dados)}</code></span></div>
+            <div class="detail-row"><span class="detail-label">Esperado</span><span class="detail-value">${escapeHtml(c.expected)}</span></div>
+            <div class="detail-row"><span class="detail-label">Obtido</span><span class="detail-value"><textarea class="result-input" placeholder="Registre aqui o que foi observado ao executar este teste..." onclick="event.stopPropagation()" oninput="saveResult('${c.id}', this)">${escapeHtml(results[c.id] || '')}</textarea></span></div>
+          </div>
+          <div class="expand-hint">Clique para ver detalhes</div>
+        </div>
+      `;
+      item.addEventListener('click', (e) => toggleDetails(item, e));
+      body.appendChild(item);
+    });
+
+    main.appendChild(section);
+  });
+
+  updateProgress();
+}
+
+render();
+</script>
+</body>
+</html>
