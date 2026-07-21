@@ -4,9 +4,13 @@ Skill para o Claude que gera testes exploratórios de API a partir de qualquer e
 
 ## Origem
 
-Este projeto nasceu como um desafio da **Mentoria M2.0**, conduzida por **Júlio de Lima**. A skill original foi criada pelos colegas de mentoria **Vitor Reis**, **Caio Marques** e **Lucas Batista**. A partir dela, eu ([Pâmela T. Fagundes](https://github.com/pamelatf)) contribuí adicionando a parte do checklist interativo de execução.
+Este projeto nasceu como um desafio da **Mentoria M2.0**, conduzida por **Júlio de Lima**. A skill original foi criada por colegas de mentoria com nome original de **exploratory-api-test-vader**. A partir dela, eu ([Pâmela T. Fagundes](https://github.com/pamelatf)) contribuí adicionando a parte do checklist interativo de execução.
 
-> Em breve adiciono mais informações e links sobre os colegas que criaram a skill original.
+**Amanda Sousa Rodrigues** - https://www.linkedin.com/in/amanda-rodrigues-pt/
+**Gustavo Rocha Lima** - https://www.linkedin.com/in/gustavolimaqa/
+**Karina Salvagnane Filipe** - https://www.linkedin.com/in/kfilipe/
+**Paula Regina Negri** - www.linkedin.com/in/paulanegri1978
+**Vitor Reis F.** - https://www.linkedin.com/in/vitor-reis-77451a56/
 
 ## O que é a heurística VADER
 
@@ -39,6 +43,7 @@ O arquivo [`SKILL.md`](./SKILL.md) contém as instruções completas no formato 
 ## Créditos
 
 - Heurística VADER: criada por Stuart Ashman.
-- Skill original: Vitor Reis, Caio Marques e Lucas Batista, como desafio da Mentoria M2.0.
+- Skill original: Gustavo Rocha Lima, Karina Salvagnane Filipe, Amanda Sousa Rodrigues, Vitor Reis França e Paula Regina Negri, como desafio da Mentoria M2.0.
 - Checklist interativo: Pâmela T. Fagundes.
 - Mentoria: Júlio de Lima.
+
