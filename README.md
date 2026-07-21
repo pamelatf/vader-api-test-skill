@@ -6,11 +6,11 @@ Skill para o Claude que gera testes exploratórios de API a partir de qualquer e
 
 Este projeto nasceu como um desafio da **Mentoria M2.0**, conduzida por **Júlio de Lima**. A skill original foi criada por colegas de mentoria com nome original de **exploratory-api-test-vader**. A partir dela, eu ([Pâmela T. Fagundes](https://github.com/pamelatf)) contribuí adicionando a parte do checklist interativo de execução.
 
-**Amanda Sousa Rodrigues** - https://www.linkedin.com/in/amanda-rodrigues-pt/
-**Gustavo Rocha Lima** - https://www.linkedin.com/in/gustavolimaqa/
-**Karina Salvagnane Filipe** - https://www.linkedin.com/in/kfilipe/
-**Paula Regina Negri** - www.linkedin.com/in/paulanegri1978
-**Vitor Reis F.** - https://www.linkedin.com/in/vitor-reis-77451a56/
+- **Amanda Sousa Rodrigues** - https://www.linkedin.com/in/amanda-rodrigues-pt/
+- **Gustavo Rocha Lima** - https://www.linkedin.com/in/gustavolimaqa/
+- **Karina Salvagnane Filipe** - https://www.linkedin.com/in/kfilipe/
+- **Paula Regina Negri** - www.linkedin.com/in/paulanegri1978
+- **Vitor Reis F.** - https://www.linkedin.com/in/vitor-reis-77451a56/
 
 ## O que é a heurística VADER
 
